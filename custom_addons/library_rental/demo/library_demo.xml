@@ -1,0 +1,116 @@
+<odoo>
+    <record id="book_forest_song" model="library.book">
+        <field name="name">Лісова пісня</field>
+        <field name="author">Леся Українка</field>
+        <field name="isbn">978-617-07-0001-1</field>
+        <field name="publish_year">1911</field>
+    </record>
+    <record id="book_kobzar" model="library.book">
+        <field name="name">Кобзар</field>
+        <field name="author">Тарас Шевченко</field>
+        <field name="isbn">978-617-07-0002-8</field>
+        <field name="publish_year">1840</field>
+    </record>
+    <record id="book_tigrolovy" model="library.book">
+        <field name="name">Тигролови</field>
+        <field name="author">Іван Багряний</field>
+        <field name="isbn">978-617-07-0003-5</field>
+        <field name="publish_year">1944</field>
+    </record>
+    <record id="book_misto" model="library.book">
+        <field name="name">Місто</field>
+        <field name="author">Валер’ян Підмогильний</field>
+        <field name="isbn">978-617-07-0004-2</field>
+        <field name="publish_year">1928</field>
+    </record>
+
+    <record id="copy_forest_song_01" model="library.copy">
+        <field name="book_id" ref="book_forest_song"/>
+        <field name="inventory_number">LIB-0001</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_forest_song_02" model="library.copy">
+        <field name="book_id" ref="book_forest_song"/>
+        <field name="inventory_number">LIB-0002</field>
+        <field name="condition">new</field>
+    </record>
+    <record id="copy_kobzar_01" model="library.copy">
+        <field name="book_id" ref="book_kobzar"/>
+        <field name="inventory_number">LIB-0003</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_kobzar_02" model="library.copy">
+        <field name="book_id" ref="book_kobzar"/>
+        <field name="inventory_number">LIB-0004</field>
+        <field name="condition">damaged</field>
+    </record>
+    <record id="copy_tigrolovy_01" model="library.copy">
+        <field name="book_id" ref="book_tigrolovy"/>
+        <field name="inventory_number">LIB-0005</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_tigrolovy_02" model="library.copy">
+        <field name="book_id" ref="book_tigrolovy"/>
+        <field name="inventory_number">LIB-0006</field>
+        <field name="condition">good</field>
+    </record>
+    <record id="copy_misto_01" model="library.copy">
+        <field name="book_id" ref="book_misto"/>
+        <field name="inventory_number">LIB-0007</field>
+        <field name="condition">new</field>
+    </record>
+    <record id="copy_misto_02" model="library.copy">
+        <field name="book_id" ref="book_misto"/>
+        <field name="inventory_number">LIB-0008</field>
+        <field name="condition">good</field>
+    </record>
+
+    <record id="member_olena" model="library.member">
+        <field name="name">Олена Коваль</field>
+        <field name="email">olena@example.com</field>
+        <field name="phone">+380501112233</field>
+        <field name="membership_number">MEM-0001</field>
+    </record>
+    <record id="member_andrii" model="library.member">
+        <field name="name">Андрій Мельник</field>
+        <field name="email">andrii@example.com</field>
+        <field name="phone">+380672223344</field>
+        <field name="membership_number">MEM-0002</field>
+    </record>
+    <record id="member_ira" model="library.member">
+        <field name="name">Ірина Бондар</field>
+        <field name="email">ira@example.com</field>
+        <field name="phone">+380933334455</field>
+        <field name="membership_number">MEM-0003</field>
+    </record>
+
+    <record id="loan_forest_song_overdue" model="library.loan">
+        <field name="copy_id" ref="copy_forest_song_01"/>
+        <field name="member_id" ref="member_olena"/>
+        <field name="loan_date" eval="(DateTime.today() - timedelta(days=14)).strftime('%Y-%m-%d')"/>
+        <field name="due_date" eval="(DateTime.today() - timedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="state">active</field>
+    </record>
+    <record id="loan_kobzar_overdue" model="library.loan">
+        <field name="copy_id" ref="copy_kobzar_01"/>
+        <field name="member_id" ref="member_andrii"/>
+        <field name="loan_date" eval="(DateTime.today() - timedelta(days=12)).strftime('%Y-%m-%d')"/>
+        <field name="due_date" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="state">active</field>
+    </record>
+    <record id="loan_tigrolovy_active" model="library.loan">
+        <field name="copy_id" ref="copy_tigrolovy_01"/>
+        <field name="member_id" ref="member_ira"/>
+        <field name="loan_date" eval="(DateTime.today() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="due_date" eval="(DateTime.today() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+        <field name="state">active</field>
+    </record>
+    <record id="loan_forest_song_returned" model="library.loan">
+        <field name="copy_id" ref="copy_forest_song_02"/>
+        <field name="member_id" ref="member_andrii"/>
+        <field name="loan_date" eval="(DateTime.today() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="due_date" eval="(DateTime.today() - timedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="return_date" eval="(DateTime.today() - timedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="state">returned</field>
+    </record>
+</odoo>
